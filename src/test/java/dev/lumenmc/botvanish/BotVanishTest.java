@@ -135,4 +135,24 @@ class BotVanishTest {
         assertEquals("- Bob: Nether, 1 2 3", BotService.line("en_us", new BotEntry("Bob", "minecraft:the_nether", 1, 2, 3)));
         assertEquals("- Bob: minecraft:foo, 1 2 3", BotService.line("en_us", new BotEntry("Bob", "minecraft:foo", 1, 2, 3)));
     }
+
+    @org.junit.jupiter.api.io.TempDir java.nio.file.Path tmp;
+
+    @Test
+    void brokenConfigIsNotOverwritten() throws Exception {
+        java.nio.file.Path f = tmp.resolve("lumenbotvanish.json");
+        java.nio.file.Files.writeString(f, "{ \"hideFromTab\": tru");
+        Config.load(f);
+        assertTrue(Config.INSTANCE.hideFromTab);
+        assertEquals("{ \"hideFromTab\": tru", java.nio.file.Files.readString(f));
+        java.nio.file.Path fresh = tmp.resolve("new.json");
+        Config.load(fresh);
+        assertTrue(java.nio.file.Files.readString(fresh).contains("hideFromServerList"));
+    }
+
+    @Test
+    void longNamesAreClippedToTheCodecLimits() {
+        assertEquals(32, BotSnapshot.clip("x".repeat(100), 32).length());
+        assertEquals("abc", BotSnapshot.clip("abc", 32));
+    }
 }

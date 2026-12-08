@@ -30,8 +30,10 @@ public final class BotRegistry {
         for (BotDetector d : DETECTORS) {
             try {
                 if (d.isBot(player)) return true;
-            } catch (RuntimeException e) {
-                // a broken detector must never break packet building
+            } catch (RuntimeException | LinkageError e) {
+                // a broken detector must never break packet building. A LinkageError (a class of an optional mod that is not there
+                // any more) would repeat on every packet, so that detector is dropped.
+                if (e instanceof LinkageError) DETECTORS.remove(d);
             }
         }
         return false;

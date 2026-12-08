@@ -17,16 +17,26 @@ public final class Config {
     /** Register the read-only {@code /bots} chat command (for players without the client mod). Needs a restart to change. */
     public boolean command = true;
 
+    /** Hide bots from the server list ping player sample (hover list). The online count still includes them. */
+    public boolean hideFromServerList = true;
+
     public static void load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve("lumenbotvanish.json");
+        load(FabricLoader.getInstance().getConfigDir().resolve("lumenbotvanish.json"));
+    }
+
+    /** A missing file is created with the defaults. A file that cannot be read is left untouched (the user fixes it) and defaults are used. */
+    static void load(Path path) {
         Config c = null;
+        boolean broken = false;
         try {
             if (Files.exists(path)) c = GSON.fromJson(Files.readString(path), Config.class);
         } catch (Exception e) {
-            LumenBotVanish.LOGGER.error("Bad config {}, using defaults", path, e);
+            broken = true;
+            LumenBotVanish.LOGGER.error("Bad config {}: using defaults and NOT overwriting the file, fix or delete it", path, e);
         }
         if (c == null) c = new Config();
         INSTANCE = c;
+        if (broken) return;
         try {
             Files.createDirectories(path.getParent());
             Files.writeString(path, GSON.toJson(c));

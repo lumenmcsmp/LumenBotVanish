@@ -25,6 +25,7 @@ public final class LumenBotVanish implements ModInitializer {
         BotRegistry.addDetector(new ConnectionBotDetector());
         if (FabricLoader.getInstance().isModLoaded("carpet")) {
             try {
+                Class.forName("carpet.patches.EntityPlayerMPFake", false, LumenBotVanish.class.getClassLoader());
                 BotRegistry.addDetector(new dev.lumenmc.botvanish.carpet.CarpetBotDetector());
                 LOGGER.info("Carpet found: bots are detected by EntityPlayerMPFake");
             } catch (Throwable t) {

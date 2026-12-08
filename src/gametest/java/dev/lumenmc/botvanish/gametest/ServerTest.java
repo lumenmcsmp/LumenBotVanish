@@ -93,7 +93,14 @@ public class ServerTest implements ModInitializer {
         return found;
     }
 
-    private void run(MinecraftServer server) {
+    /** The same call the server makes when it rebuilds the status shown in the server list. */
+    private static net.minecraft.network.protocol.status.ServerStatus.Players ping(MinecraftServer server) throws Exception {
+        var m = MinecraftServer.class.getDeclaredMethod("buildPlayerStatus");
+        m.setAccessible(true);
+        return (net.minecraft.network.protocol.status.ServerStatus.Players) m.invoke(server);
+    }
+
+    private void run(MinecraftServer server) throws Exception {
         BotDetector byName = p -> p.getGameProfile().name().startsWith("Botty");
         BotRegistry.addDetector(byName);
         check(Config.INSTANCE.hideFromTab, "hideFromTab defaults to true");
@@ -159,6 +166,20 @@ public class ServerTest implements ModInitializer {
         Entry again = of(entries(human, false), "Botty");
         check(again != null && !again.listed(), "reconnected bot still unlisted for existing players");
         check(BotService.snapshot(server).size() == 1, "snapshot after reconnect has one bot");
+
+        // 6b. a detector that throws NoClassDefFoundError (optional mod class gone) must not break anything, and is dropped
+        BotDetector linkage = p -> { throw new NoClassDefFoundError("carpet/Missing"); };
+        BotRegistry.addDetector(linkage);
+        check(!BotRegistry.isBot(human.player) && BotRegistry.isBot(bot2.player), "NoClassDefFoundError in a detector is survived");
+        check(!BotRegistry.isBot(human.player), "and the broken detector is gone");
+
+        // 6c. server list ping sample: bots hidden, online count still real
+        var pl = ping(server);
+        check(pl.sample().size() == 2, "ping sample has the 2 humans and not the bot: " + pl.sample());
+        check(pl.online() == server.getPlayerList().getPlayers().size(), "ping online count still counts bots");
+        Config.INSTANCE.hideFromServerList = false;
+        check(ping(server).sample().size() == 3, "hideFromServerList=false shows the bot in the ping sample (vanilla)");
+        Config.INSTANCE.hideFromServerList = true;
 
         // 7. with hideFromTab=false the bot is listed
         Config.INSTANCE.hideFromTab = false;
