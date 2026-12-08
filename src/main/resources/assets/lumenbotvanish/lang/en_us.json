@@ -1,0 +1,17 @@
+{
+  "key.category.lumenbotvanish.main": "LumenBotVanish",
+  "key.lumenbotvanish.open": "Show bot list",
+  "lumenbotvanish.screen.title": "Bots",
+  "lumenbotvanish.screen.empty": "No bots online",
+  "lumenbotvanish.screen.refresh": "Refresh",
+  "lumenbotvanish.no_server": "This server does not have LumenBotVanish (try /bots)",
+  "lumenbotvanish.no_lumenui": "Install LumenUI to see the bot list screen, or use /bots",
+  "lumenbotvanish.dimension.overworld": "Overworld",
+  "lumenbotvanish.dimension.the_nether": "Nether",
+  "lumenbotvanish.dimension.the_end": "The End",
+  "lumenbotvanish.dimension.other": "%1$s",
+  "lumenbotvanish.chat.header": "Bots online: %1$s",
+  "lumenbotvanish.chat.line": "- %1$s: %2$s, %3$s %4$s %5$s",
+  "lumenbotvanish.chat.none": "No bots online.",
+  "lumenbotvanish.chat.slow": "Slow down a bit."
+}

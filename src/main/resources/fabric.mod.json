@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "lumenbotvanish",
+  "version": "${version}",
+  "name": "LumenBotVanish",
+  "description": "Hides Carpet bots from the tab list (they still render in the world) and lists them in a GUI, a key and a /bots command.\n\nWorks for clients without the mod: the tab list is fixed on the server and /bots prints the list in chat.\n\nReport issues to: https://github.com/lumenmcsmp/LumenBotVanish/issues",
+  "authors": [
+    "LumenMC"
+  ],
+  "contact": {
+    "homepage": "https://github.com/lumenmcsmp/LumenBotVanish",
+    "sources": "https://github.com/lumenmcsmp/LumenBotVanish",
+    "issues": "https://github.com/lumenmcsmp/LumenBotVanish/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "custom": {
+    "lumenbotvanish:client": "optional: registers no items, blocks or entities, so clients without the mod can join (Fabric registry sync has nothing to compare)"
+  },
+  "entrypoints": {
+    "main": [
+      "dev.lumenmc.botvanish.LumenBotVanish"
+    ],
+    "client": [
+      "dev.lumenmc.botvanish.client.LumenBotVanishClient"
+    ]
+  },
+  "mixins": [
+    "lumenbotvanish.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "lumenui": ">=0.3.0"
+  },
+  "suggests": {
+    "carpet": "*"
+  },
+  "icon": "assets/lumenbotvanish/icon.png"
+}

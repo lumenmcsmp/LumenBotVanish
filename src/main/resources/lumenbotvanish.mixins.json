@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.lumenmc.botvanish.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConnectionAccessor",
+    "PlayerInfoUpdatePacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
