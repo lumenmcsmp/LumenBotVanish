@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 0.1.1
 - Bots no longer show in the server list hover sample (the online count still includes them). New option `hideFromServerList` (default true).
 - A broken `config/lumenbotvanish.json` is no longer overwritten with the defaults (an error is logged and defaults are used until you fix it).

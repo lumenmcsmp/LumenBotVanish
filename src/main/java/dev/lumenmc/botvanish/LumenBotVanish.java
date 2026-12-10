@@ -41,6 +41,6 @@ public final class LumenBotVanish implements ModInitializer {
     }
 
     static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(Commands.literal("bots").executes(ctx -> BotService.chatList(ctx.getSource())));
+        d.register(Commands.literal("lumenbots").executes(ctx -> BotService.chatList(ctx.getSource())));
     }
 }
